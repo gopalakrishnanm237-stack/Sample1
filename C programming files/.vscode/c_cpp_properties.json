@@ -1,0 +1,17 @@
+{
+    "configurations": [
+        {
+            "name": "Desktop GCC",
+            "includePath": [
+                "C:/Users/Administrator/Desktop/mingw64/include",
+                "${workspaceFolder}/**"
+            ],
+            "defines": [],
+            "compilerPath": "C:/Users/Administrator/Desktop/mingw64/bin/gcc.exe",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-x64"
+        }
+    ],
+    "version": 4
+}

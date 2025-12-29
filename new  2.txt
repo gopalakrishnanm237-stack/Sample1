@@ -1,0 +1,166 @@
+package com.ets.controller;
+
+import com.ets.dto.AuthResponse;
+import com.ets.dto.LoginRequest;
+import com.ets.dto.RegisterRequest;
+import com.ets.service.AuthService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    @Autowired
+    AuthService authService;
+
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> registerRequest(@Valid @RequestBody RegisterRequest registerRequest){
+        authService.register(registerRequest);
+        return null;
+    }
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> loginRequest(@RequestBody LoginRequest loginRequest){
+
+        return  null;
+    }
+
+}
+package com.ets.dto;
+
+import lombok.Data;
+
+
+@Data
+public class AuthResponse {
+    private String token;
+    private String tokenType;
+}
+package com.ets.dto;
+
+import lombok.Data;
+
+@Data
+public class LoginRequest {
+    private String email;
+    private String password;
+}
+package com.ets.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class RegisterRequest {
+    @NotBlank
+    private String firstName ;
+
+    private String lastName;
+    @NotBlank
+    @Email
+    private String email;
+    @NotBlank
+    private String password;
+    @NotBlank
+    private String confirmPassword;
+
+}
+package com.ets.entity;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.Data;
+import lombok.Value;
+
+@Entity
+@Data
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long userId;
+    private String lastName;
+    private String firstName;
+    @Column(unique = true)
+    private String email;
+    private String password;
+    private LocalDate createdAt;
+}
+
+package com.ets.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.ets.entity.User;
+
+import java.util.Optional;
+
+
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    public Optional<User> findByEmail(String email);
+}
+package com.ets.service;
+
+import com.ets.dto.AuthResponse;
+import com.ets.dto.LoginRequest;
+import com.ets.dto.RegisterRequest;
+import com.ets.entity.User;
+import com.ets.exception.InvalidUserException;
+import com.ets.exception.PasswordMismatchException;
+import com.ets.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+@Service
+public class AuthServiceImplementation implements AuthService{
+
+    @Autowired
+    UserRepository userRepository;
+    @Override
+    public AuthResponse register(RegisterRequest request) {
+
+        User user = new User();
+        user.setLastName(request.getLastName());
+        user.setFirstName(request.getFirstName());
+        user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword());
+        if(!request.getPassword().equals(request.getConfirmPassword())){
+            throw  new PasswordMismatchException("Your Password didn't match");
+        }
+        user.setCreatedAt(LocalDate.now());
+        userRepository.save(user);
+        return null;
+    }
+
+    @Override
+    public AuthResponse login(LoginRequest request) {
+
+        User user = userRepository.findByEmail(request.getEmail()) .orElseThrow(() -> new InvalidUserException("Invalid email or password"));;
+
+        if (user == null) {
+            throw new InvalidUserException("Invalid email or password");
+        }
+
+        if(user.getEmail().equals(request.getEmail()) && user.getPassword().equals(request.getPassword())){
+            System.out.println("Welcome "+user.getFirstName()+" "+user.getLastName());
+        }
+
+        return null;
+    }
+}
+--- idk about respose entity 

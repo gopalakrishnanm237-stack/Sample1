@@ -1,0 +1,219 @@
+
+## **1. Count Even and Odd Digits in a Number**
+
+### **Problem**
+
+Input a number. Use a loop to go through each digit and use `if` to check whether it is even or odd.
+
+### **Sample Input**
+
+```
+Number = 57482
+```
+
+### **Sample Output**
+
+```
+Even digits = 3
+Odd digits = 2
+```
+
+---
+
+## **2. Print Numbers From 1 to N but Skip Multiples of 3**
+
+### **Problem**
+
+Use a loop from 1 to N.
+Use an `if` to skip printing numbers divisible by 3.
+
+### **Sample Input**
+
+```
+N = 10
+```
+
+### **Sample Output**
+
+```
+1 2 4 5 7 8 10
+```
+
+---
+
+## **3. Count Digits Greater Than 5**
+
+### **Problem**
+
+Take a number and use a loop to count how many digits are > 5.
+
+### **Sample Input**
+
+```
+Number = 469587
+```
+
+### **Sample Output**
+
+```
+Digits greater than 5 = 3
+```
+
+---
+
+## **4. Sum of Odd Numbers From 1 to N**
+
+### **Problem**
+
+Use a loop to add only the odd numbers from 1 to N.
+
+### **Sample Input**
+
+```
+N = 10
+```
+
+### **Sample Output**
+
+```
+Sum of odd numbers = 25
+```
+
+---
+
+## **5. Print Digits Until a Zero Is Found**
+
+### **Problem**
+
+Loop through digits of a number.
+Stop printing when digit `0` appears (use `if` + `break`).
+
+### **Sample Input**
+
+```
+Number = 45203
+```
+
+### **Sample Output**
+
+```
+4 5 2
+```
+
+---
+
+## **6. Count How Many Digits Are Prime (2,3,5,7)**
+
+### **Problem**
+
+Use a loop to check every digit and use `if` to check if digit is prime.
+
+### **Sample Input**
+
+```
+Number = 735284
+```
+
+### **Sample Output**
+
+```
+Prime digits = 4
+```
+
+---
+
+## **7. Print Numbers From 1 to N but Label Even/Odd**
+
+### **Problem**
+
+Use a loop to print numbers 1 to N.
+Use `if` inside the loop to check if even or odd.
+
+### **Sample Input**
+
+```
+N = 5
+```
+
+### **Sample Output**
+
+```
+1 Odd
+2 Even
+3 Odd
+4 Even
+5 Odd
+```
+
+---
+
+## **8. Print Reverse of a Number AND Check If Greater Than Original**
+
+### **Problem**
+
+Reverse a number using a loop, then compare using `if`.
+
+### **Sample Input**
+
+```
+Number = 241
+```
+
+### **Sample Output**
+
+```
+Reversed = 142
+Reversed number is smaller than original
+```
+
+---
+
+## **9. Count How Many Numbers Between 1 and N Are Divisible by Both 2 and 5**
+
+### **Problem**
+
+Use a loop and an `if` to check numbers divisible by 2 AND 5.
+
+### **Sample Input**
+
+```
+N = 30
+```
+
+### **Sample Output**
+
+```
+Numbers divisible by both 2 and 5 = 3
+```
+
+---
+
+## **10. Print Star Pattern With Even Row Condition**
+
+### **Problem**
+
+Print rows of stars using loops.
+If the row number is even, print stars twice the row number.
+
+### **Sample Input**
+
+```
+N = 4
+```
+
+### **Sample Output**
+
+```
+*  
+**  
+******  
+****  
+```
+
+Explanation:
+Row 1 → print 1
+Row 2 → print 2×2 = 4
+Row 3 → print 3
+Row 4 → print 4×2 = 8
+
+
